@@ -7,6 +7,7 @@
 #include "theorypage.h"
 #include "operationpage.h"
 #include "treeinsertion.h"
+#include "graphvisualization.h"
 #include "treedeletion.h"
 #include "hashmapvisualization.h"
 #include "redblacktree.h"
@@ -35,6 +36,7 @@ int main(int argc, char *argv[])
     TheoryPage *currentTheoryPage = nullptr;
     OperationPage *currentOperationPage = nullptr;
     TreeInsertion *currentTreeInsertion = nullptr;
+    GraphVisualization *currentGraphVisualization = nullptr;
     TreeDeletion *currentTreeDeletion = nullptr;
     HashMapVisualization *currentHashMapVisualization = nullptr;
     RedBlackTree *currentRedBlackTree = nullptr;
@@ -52,11 +54,12 @@ int main(int argc, char *argv[])
     QObject::connect(menuPage, &MenuPage::dataStructureSelected,
                      [mainWindow, menuPageIndex, &currentTheoryPage, &theoryPageIndex,
                       &currentOperationPage, &operationPageIndex, &currentDataStructure,
-                      &currentTreeInsertion, &currentTreeDeletion, &currentHashMapVisualization,
-                      &currentRedBlackTree, &visualizationPageIndex](const QString &dsName) {
+                      &currentTreeInsertion, &currentGraphVisualization, &currentTreeDeletion,
+                      &currentHashMapVisualization, &currentRedBlackTree, &visualizationPageIndex](const QString &dsName) {
                          // Store current data structure
                          currentDataStructure = dsName;
 
+                         // For all data structures, show theory page first
                          // Remove old theory page if exists
                          if (currentTheoryPage) {
                              mainWindow->removeWidget(currentTheoryPage);
@@ -77,8 +80,8 @@ int main(int argc, char *argv[])
                          QObject::connect(currentTheoryPage, &TheoryPage::tryItYourself,
                                           [mainWindow, &currentOperationPage, &operationPageIndex,
                                            &theoryPageIndex, &currentDataStructure, &currentTreeInsertion,
-                                           &currentTreeDeletion, &currentHashMapVisualization,
-                                           &currentRedBlackTree, &visualizationPageIndex]() {
+                                           &currentGraphVisualization, &currentTreeDeletion,
+                                           &currentHashMapVisualization, &currentRedBlackTree, &visualizationPageIndex]() {
                                               // Remove old operation page if exists
                                               if (currentOperationPage) {
                                                   mainWindow->removeWidget(currentOperationPage);
@@ -99,8 +102,8 @@ int main(int argc, char *argv[])
                                               QObject::connect(currentOperationPage, &OperationPage::operationSelected,
                                                                [mainWindow, &currentTreeInsertion, &currentTreeDeletion,
                                                                 &currentHashMapVisualization, &currentRedBlackTree,
-                                                                &visualizationPageIndex, &operationPageIndex,
-                                                                &currentDataStructure](const QString &operation) {
+                                                                &currentGraphVisualization, &visualizationPageIndex,
+                                                                &operationPageIndex, &currentDataStructure](const QString &operation) {
                                                                    // Remove old visualization pages if exist
                                                                    if (currentTreeInsertion) {
                                                                        mainWindow->removeWidget(currentTreeInsertion);
@@ -121,6 +124,11 @@ int main(int argc, char *argv[])
                                                                        mainWindow->removeWidget(currentRedBlackTree);
                                                                        currentRedBlackTree->deleteLater();
                                                                        currentRedBlackTree = nullptr;
+                                                                   }
+                                                                   if (currentGraphVisualization) {
+                                                                       mainWindow->removeWidget(currentGraphVisualization);
+                                                                       currentGraphVisualization->deleteLater();
+                                                                       currentGraphVisualization = nullptr;
                                                                    }
 
                                                                    // Create appropriate visualization based on data structure and operation
@@ -168,8 +176,18 @@ int main(int argc, char *argv[])
                                                                                         });
 
                                                                        mainWindow->setCurrentIndex(visualizationPageIndex);
+                                                                   } else if (currentDataStructure == "Graph") {
+                                                                       // For Graph, any operation opens the comprehensive visualization
+                                                                       currentGraphVisualization = new GraphVisualization();
+                                                                       visualizationPageIndex = mainWindow->addWidget(currentGraphVisualization);
+
+                                                                       QObject::connect(currentGraphVisualization, &GraphVisualization::backToOperations,
+                                                                                        [mainWindow, operationPageIndex]() {
+                                                                                            mainWindow->setCurrentIndex(operationPageIndex);
+                                                                                        });
+
+                                                                       mainWindow->setCurrentIndex(visualizationPageIndex);
                                                                    }
-                                                                   // TODO: Add Graph visualization here
                                                                });
 
                                               // Show operation page

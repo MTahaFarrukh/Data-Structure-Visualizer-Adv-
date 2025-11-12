@@ -1,9 +1,12 @@
 AdvDS_autogen/timestamp: \
+	C:/Qt/6.8.1/mingw_64/include/QtCore/QDateTime \
+	C:/Qt/6.8.1/mingw_64/include/QtCore/QHash \
 	C:/Qt/6.8.1/mingw_64/include/QtCore/QHashFunctions \
 	C:/Qt/6.8.1/mingw_64/include/QtCore/QParallelAnimationGroup \
 	C:/Qt/6.8.1/mingw_64/include/QtCore/QPauseAnimation \
 	C:/Qt/6.8.1/mingw_64/include/QtCore/QPropertyAnimation \
 	C:/Qt/6.8.1/mingw_64/include/QtCore/QSequentialAnimationGroup \
+	C:/Qt/6.8.1/mingw_64/include/QtCore/QSet \
 	C:/Qt/6.8.1/mingw_64/include/QtCore/QString \
 	C:/Qt/6.8.1/mingw_64/include/QtCore/QTimer \
 	C:/Qt/6.8.1/mingw_64/include/QtCore/QVariant \
@@ -31,6 +34,7 @@ AdvDS_autogen/timestamp: \
 	C:/Qt/6.8.1/mingw_64/include/QtCore/qbytearrayalgorithms.h \
 	C:/Qt/6.8.1/mingw_64/include/QtCore/qbytearraylist.h \
 	C:/Qt/6.8.1/mingw_64/include/QtCore/qbytearrayview.h \
+	C:/Qt/6.8.1/mingw_64/include/QtCore/qcalendar.h \
 	C:/Qt/6.8.1/mingw_64/include/QtCore/qchar.h \
 	C:/Qt/6.8.1/mingw_64/include/QtCore/qcompare.h \
 	C:/Qt/6.8.1/mingw_64/include/QtCore/qcompare_impl.h \
@@ -44,6 +48,7 @@ AdvDS_autogen/timestamp: \
 	C:/Qt/6.8.1/mingw_64/include/QtCore/qcontiguouscache.h \
 	C:/Qt/6.8.1/mingw_64/include/QtCore/qdarwinhelpers.h \
 	C:/Qt/6.8.1/mingw_64/include/QtCore/qdatastream.h \
+	C:/Qt/6.8.1/mingw_64/include/QtCore/qdatetime.h \
 	C:/Qt/6.8.1/mingw_64/include/QtCore/qdebug.h \
 	C:/Qt/6.8.1/mingw_64/include/QtCore/qeasingcurve.h \
 	C:/Qt/6.8.1/mingw_64/include/QtCore/qendian.h \
@@ -181,6 +186,7 @@ AdvDS_autogen/timestamp: \
 	C:/Qt/6.8.1/mingw_64/include/QtGui/qvalidator.h \
 	C:/Qt/6.8.1/mingw_64/include/QtGui/qwindowdefs.h \
 	C:/Qt/6.8.1/mingw_64/include/QtGui/qwindowdefs_win.h \
+	C:/Qt/6.8.1/mingw_64/include/QtWidgets/QCheckBox \
 	C:/Qt/6.8.1/mingw_64/include/QtWidgets/QComboBox \
 	C:/Qt/6.8.1/mingw_64/include/QtWidgets/QFrame \
 	C:/Qt/6.8.1/mingw_64/include/QtWidgets/QGraphicsDropShadowEffect \
@@ -212,6 +218,7 @@ AdvDS_autogen/timestamp: \
 	C:/Qt/6.8.1/mingw_64/include/QtWidgets/qabstractslider.h \
 	C:/Qt/6.8.1/mingw_64/include/QtWidgets/qabstractspinbox.h \
 	C:/Qt/6.8.1/mingw_64/include/QtWidgets/qboxlayout.h \
+	C:/Qt/6.8.1/mingw_64/include/QtWidgets/qcheckbox.h \
 	C:/Qt/6.8.1/mingw_64/include/QtWidgets/qcombobox.h \
 	C:/Qt/6.8.1/mingw_64/include/QtWidgets/qframe.h \
 	C:/Qt/6.8.1/mingw_64/include/QtWidgets/qgraphicseffect.h \
@@ -628,6 +635,8 @@ AdvDS_autogen/timestamp: \
 	D:/Adv\ DS\ Visualizer/AdvDS/build/Desktop_Qt_6_8_1_MinGW_64_bit-Debug/CMakeFiles/3.29.3/CMakeCXXCompiler.cmake \
 	D:/Adv\ DS\ Visualizer/AdvDS/build/Desktop_Qt_6_8_1_MinGW_64_bit-Debug/CMakeFiles/3.29.3/CMakeRCCompiler.cmake \
 	D:/Adv\ DS\ Visualizer/AdvDS/build/Desktop_Qt_6_8_1_MinGW_64_bit-Debug/CMakeFiles/3.29.3/CMakeSystem.cmake \
+	D:/Adv\ DS\ Visualizer/AdvDS/graphvisualization.cpp \
+	D:/Adv\ DS\ Visualizer/AdvDS/graphvisualization.h \
 	D:/Adv\ DS\ Visualizer/AdvDS/hashmap.cpp \
 	D:/Adv\ DS\ Visualizer/AdvDS/hashmap.h \
 	D:/Adv\ DS\ Visualizer/AdvDS/hashmapvisualization.cpp \

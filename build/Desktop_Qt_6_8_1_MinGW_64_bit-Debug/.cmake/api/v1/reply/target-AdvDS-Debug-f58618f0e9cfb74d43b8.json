@@ -75,13 +75,13 @@
 			{
 				"command" : 4,
 				"file" : 1,
-				"line" : 70,
+				"line" : 72,
 				"parent" : 0
 			},
 			{
 				"command" : 5,
 				"file" : 1,
-				"line" : 53,
+				"line" : 55,
 				"parent" : 0
 			},
 			{
@@ -372,7 +372,9 @@
 				14,
 				16,
 				18,
-				20
+				20,
+				22,
+				24
 			]
 		}
 	],
@@ -503,7 +505,9 @@
 				14,
 				16,
 				18,
-				20
+				20,
+				22,
+				24
 			]
 		},
 		{
@@ -519,7 +523,9 @@
 				15,
 				17,
 				19,
-				21
+				21,
+				23,
+				25
 			]
 		},
 		{
@@ -533,14 +539,14 @@
 			"name" : "",
 			"sourceIndexes" : 
 			[
-				22
+				26
 			]
 		},
 		{
 			"name" : "CMake Rules",
 			"sourceIndexes" : 
 			[
-				23
+				27
 			]
 		}
 	],
@@ -661,6 +667,28 @@
 			"backtrace" : 4,
 			"compileGroupIndex" : 0,
 			"path" : "hashmapvisualization.cpp",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 4,
+			"path" : "redblacktree.h",
+			"sourceGroupIndex" : 1
+		},
+		{
+			"backtrace" : 4,
+			"compileGroupIndex" : 0,
+			"path" : "redblacktree.cpp",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 4,
+			"path" : "graphvisualization.h",
+			"sourceGroupIndex" : 1
+		},
+		{
+			"backtrace" : 4,
+			"compileGroupIndex" : 0,
+			"path" : "graphvisualization.cpp",
 			"sourceGroupIndex" : 0
 		},
 		{

@@ -1,13 +1,13 @@
 # ninja log v6
-31	580	7845944358279360	AdvDS_autogen/mocs_compilation.cpp	524694e9faa0e6b7
-31	580	7845944358279360	AdvDS_autogen/timestamp	524694e9faa0e6b7
+41	632	7846369123325266	AdvDS_autogen/mocs_compilation.cpp	524694e9faa0e6b7
+41	632	7846369123325266	AdvDS_autogen/timestamp	524694e9faa0e6b7
 2299	8759	7833804715070511	CMakeFiles/AdvDS.dir/treedeletion.cpp.obj	42e72b02f38dcd08
-31	580	7845944358279360	D:/Adv DS Visualizer/AdvDS/build/Desktop_Qt_6_8_1_MinGW_64_bit-Debug/AdvDS_autogen/timestamp	524694e9faa0e6b7
+41	632	7846369123325266	D:/Adv DS Visualizer/AdvDS/build/Desktop_Qt_6_8_1_MinGW_64_bit-Debug/AdvDS_autogen/timestamp	524694e9faa0e6b7
 1692	6731	7831881881900850	CMakeFiles/AdvDS.dir/homepage.cpp.obj	738149c7465746a4
-31	580	7845944358279360	D:/Adv DS Visualizer/AdvDS/build/Desktop_Qt_6_8_1_MinGW_64_bit-Debug/AdvDS_autogen/mocs_compilation.cpp	524694e9faa0e6b7
-1741	8620	7844759804593617	CMakeFiles/AdvDS.dir/main.cpp.obj	664bb5f45a9cdd6a
-11	1001	7836856942025694	build.ninja	bf8c233a97f770c5
-581	4749	7845944363777595	CMakeFiles/AdvDS.dir/mainwindow.cpp.obj	de538e97eed9aec
+41	632	7846369123325266	D:/Adv DS Visualizer/AdvDS/build/Desktop_Qt_6_8_1_MinGW_64_bit-Debug/AdvDS_autogen/mocs_compilation.cpp	524694e9faa0e6b7
+2627	14862	7846314066340801	CMakeFiles/AdvDS.dir/main.cpp.obj	664bb5f45a9cdd6a
+11	1001	7846309942192917	build.ninja	bf8c233a97f770c5
+633	7298	7846369129247151	CMakeFiles/AdvDS.dir/mainwindow.cpp.obj	de538e97eed9aec
 13	2251	7831764715066237	DataStructureVisualizer_autogen/timestamp	edffce7e5af2fdc6
 624	5022	7834174190998987	CMakeFiles/AdvDS.dir/theorypage.cpp.obj	607af05abca95090
 13	2251	7831764715066237	DataStructureVisualizer_autogen/mocs_compilation.cpp	edffce7e5af2fdc6
@@ -18,74 +18,25 @@
 2255	3303	7831764731616183	D:/Adv DS Visualizer/AdvDS/build/Desktop_Qt_6_8_1_MinGW_64_bit-Debug/DataStructureVisualizer_autogen/EWIEGA46WW/qrc_resources.cpp	5f306ae31728650d
 4953	9497	7831764748391673	CMakeFiles/DataStructureVisualizer.dir/DataStructureVisualizer_autogen/EWIEGA46WW/qrc_resources.cpp.obj	a6efb6ef056faefa
 3434	14682	7831764733202239	CMakeFiles/DataStructureVisualizer.dir/main.cpp.obj	22691f47e60940
-1679	8644	7844759803973104	CMakeFiles/AdvDS.dir/AdvDS_autogen/mocs_compilation.cpp.obj	b7760bcd65d5b952
-6653	9649	7845944424485201	AdvDS.exe	57b6b73cd5b4e1f1
+2555	14902	7846314065623247	CMakeFiles/AdvDS.dir/AdvDS_autogen/mocs_compilation.cpp.obj	b7760bcd65d5b952
+10830	15841	7846369231227845	AdvDS.exe	43d51521d34d14f0
 508	4935	7834175584718109	CMakeFiles/AdvDS.dir/menupage.cpp.obj	53642350d6fc909f
 501	5639	7833801262196420	CMakeFiles/AdvDS.dir/operationpage.cpp.obj	65e215046fa6c197
 544	6267	7832070271368056	CMakeFiles/AdvDS.dir/treeinsertion.cpp.obj	a693e5fc4b3a5df4
 1876	9619	7844755347322015	CMakeFiles/AdvDS.dir/hashmap.cpp.obj	552122b416ca53b0
-620	6653	7845944364167589	CMakeFiles/AdvDS.dir/redblacktree.cpp.obj	74f07fcd147af8ec
-23	547	7845946869460107	AdvDS_autogen/timestamp	524694e9faa0e6b7
-23	547	7845946869460107	AdvDS_autogen/mocs_compilation.cpp	524694e9faa0e6b7
-23	547	7845946869460107	D:/Adv DS Visualizer/AdvDS/build/Desktop_Qt_6_8_1_MinGW_64_bit-Debug/AdvDS_autogen/timestamp	524694e9faa0e6b7
-23	547	7845946869460107	D:/Adv DS Visualizer/AdvDS/build/Desktop_Qt_6_8_1_MinGW_64_bit-Debug/AdvDS_autogen/mocs_compilation.cpp	524694e9faa0e6b7
-548	4582	7845946874719021	CMakeFiles/AdvDS.dir/mainwindow.cpp.obj	de538e97eed9aec
-26	557	7845948163052151	AdvDS_autogen/timestamp	524694e9faa0e6b7
-26	557	7845948163052151	AdvDS_autogen/mocs_compilation.cpp	524694e9faa0e6b7
-26	557	7845948163052151	D:/Adv DS Visualizer/AdvDS/build/Desktop_Qt_6_8_1_MinGW_64_bit-Debug/AdvDS_autogen/timestamp	524694e9faa0e6b7
-26	557	7845948163052151	D:/Adv DS Visualizer/AdvDS/build/Desktop_Qt_6_8_1_MinGW_64_bit-Debug/AdvDS_autogen/mocs_compilation.cpp	524694e9faa0e6b7
-558	4512	7845948168365263	CMakeFiles/AdvDS.dir/mainwindow.cpp.obj	de538e97eed9aec
-28	474	7845948460693086	AdvDS_autogen/timestamp	524694e9faa0e6b7
-28	474	7845948460693086	AdvDS_autogen/mocs_compilation.cpp	524694e9faa0e6b7
-28	474	7845948460693086	D:/Adv DS Visualizer/AdvDS/build/Desktop_Qt_6_8_1_MinGW_64_bit-Debug/AdvDS_autogen/timestamp	524694e9faa0e6b7
-28	474	7845948460693086	D:/Adv DS Visualizer/AdvDS/build/Desktop_Qt_6_8_1_MinGW_64_bit-Debug/AdvDS_autogen/mocs_compilation.cpp	524694e9faa0e6b7
-476	4569	7845948465176837	CMakeFiles/AdvDS.dir/mainwindow.cpp.obj	de538e97eed9aec
-26	675	7845949103493095	AdvDS_autogen/timestamp	524694e9faa0e6b7
-26	675	7845949103493095	AdvDS_autogen/mocs_compilation.cpp	524694e9faa0e6b7
-26	675	7845949103493095	D:/Adv DS Visualizer/AdvDS/build/Desktop_Qt_6_8_1_MinGW_64_bit-Debug/AdvDS_autogen/timestamp	524694e9faa0e6b7
-26	675	7845949103493095	D:/Adv DS Visualizer/AdvDS/build/Desktop_Qt_6_8_1_MinGW_64_bit-Debug/AdvDS_autogen/mocs_compilation.cpp	524694e9faa0e6b7
-676	4713	7845949110018085	CMakeFiles/AdvDS.dir/mainwindow.cpp.obj	de538e97eed9aec
-34	1953	7845949877623697	AdvDS_autogen/timestamp	524694e9faa0e6b7
-34	1953	7845949877623697	AdvDS_autogen/mocs_compilation.cpp	524694e9faa0e6b7
-34	1953	7845949877623697	D:/Adv DS Visualizer/AdvDS/build/Desktop_Qt_6_8_1_MinGW_64_bit-Debug/AdvDS_autogen/timestamp	524694e9faa0e6b7
-34	1953	7845949877623697	D:/Adv DS Visualizer/AdvDS/build/Desktop_Qt_6_8_1_MinGW_64_bit-Debug/AdvDS_autogen/mocs_compilation.cpp	524694e9faa0e6b7
-2085	7274	7845949880469417	CMakeFiles/AdvDS.dir/mainwindow.cpp.obj	de538e97eed9aec
-2022	8833	7845949879837947	CMakeFiles/AdvDS.dir/main.cpp.obj	664bb5f45a9cdd6a
-1955	8892	7845949879163868	CMakeFiles/AdvDS.dir/AdvDS_autogen/mocs_compilation.cpp.obj	b7760bcd65d5b952
-34	2037	7845950093639573	AdvDS_autogen/timestamp	524694e9faa0e6b7
-34	2037	7845950093639573	AdvDS_autogen/mocs_compilation.cpp	524694e9faa0e6b7
-34	2037	7845950093639573	D:/Adv DS Visualizer/AdvDS/build/Desktop_Qt_6_8_1_MinGW_64_bit-Debug/AdvDS_autogen/timestamp	524694e9faa0e6b7
-34	2037	7845950093639573	D:/Adv DS Visualizer/AdvDS/build/Desktop_Qt_6_8_1_MinGW_64_bit-Debug/AdvDS_autogen/mocs_compilation.cpp	524694e9faa0e6b7
-2199	8257	7845950096773932	CMakeFiles/AdvDS.dir/mainwindow.cpp.obj	de538e97eed9aec
-2095	9822	7845950095744427	CMakeFiles/AdvDS.dir/main.cpp.obj	664bb5f45a9cdd6a
-2038	10040	7845950095166433	CMakeFiles/AdvDS.dir/AdvDS_autogen/mocs_compilation.cpp.obj	b7760bcd65d5b952
-28	469	7845950881828513	AdvDS_autogen/timestamp	524694e9faa0e6b7
-28	469	7845950881828513	AdvDS_autogen/mocs_compilation.cpp	524694e9faa0e6b7
-28	469	7845950881828513	D:/Adv DS Visualizer/AdvDS/build/Desktop_Qt_6_8_1_MinGW_64_bit-Debug/AdvDS_autogen/timestamp	524694e9faa0e6b7
-28	469	7845950881828513	D:/Adv DS Visualizer/AdvDS/build/Desktop_Qt_6_8_1_MinGW_64_bit-Debug/AdvDS_autogen/mocs_compilation.cpp	524694e9faa0e6b7
-470	4699	7845950886254355	CMakeFiles/AdvDS.dir/mainwindow.cpp.obj	de538e97eed9aec
-510	6306	7845950886670322	CMakeFiles/AdvDS.dir/redblacktree.cpp.obj	74f07fcd147af8ec
-24	575	7845951387648617	AdvDS_autogen/timestamp	524694e9faa0e6b7
-24	575	7845951387648617	AdvDS_autogen/mocs_compilation.cpp	524694e9faa0e6b7
-24	575	7845951387648617	D:/Adv DS Visualizer/AdvDS/build/Desktop_Qt_6_8_1_MinGW_64_bit-Debug/AdvDS_autogen/timestamp	524694e9faa0e6b7
-24	575	7845951387648617	D:/Adv DS Visualizer/AdvDS/build/Desktop_Qt_6_8_1_MinGW_64_bit-Debug/AdvDS_autogen/mocs_compilation.cpp	524694e9faa0e6b7
-576	5209	7845951393154647	CMakeFiles/AdvDS.dir/mainwindow.cpp.obj	de538e97eed9aec
-626	7153	7845951393644634	CMakeFiles/AdvDS.dir/redblacktree.cpp.obj	74f07fcd147af8ec
-31	1928	7845951784475001	AdvDS_autogen/timestamp	524694e9faa0e6b7
-31	1928	7845951784475001	AdvDS_autogen/mocs_compilation.cpp	524694e9faa0e6b7
-31	1928	7845951784475001	D:/Adv DS Visualizer/AdvDS/build/Desktop_Qt_6_8_1_MinGW_64_bit-Debug/AdvDS_autogen/timestamp	524694e9faa0e6b7
-31	1928	7845951784475001	D:/Adv DS Visualizer/AdvDS/build/Desktop_Qt_6_8_1_MinGW_64_bit-Debug/AdvDS_autogen/mocs_compilation.cpp	524694e9faa0e6b7
-2093	7354	7845951787664500	CMakeFiles/AdvDS.dir/mainwindow.cpp.obj	de538e97eed9aec
-2038	9080	7845951787110251	CMakeFiles/AdvDS.dir/main.cpp.obj	664bb5f45a9cdd6a
-1929	9115	7845951786026491	CMakeFiles/AdvDS.dir/AdvDS_autogen/mocs_compilation.cpp.obj	b7760bcd65d5b952
-2156	10042	7845951788296561	CMakeFiles/AdvDS.dir/redblacktree.cpp.obj	74f07fcd147af8ec
-10042	13499	7845951867156195	AdvDS.exe	57b6b73cd5b4e1f1
-58	3611	7846137450679544	AdvDS_autogen/timestamp	524694e9faa0e6b7
-58	3611	7846137450679544	AdvDS_autogen/mocs_compilation.cpp	524694e9faa0e6b7
-58	3611	7846137450679544	D:/Adv DS Visualizer/AdvDS/build/Desktop_Qt_6_8_1_MinGW_64_bit-Debug/AdvDS_autogen/timestamp	524694e9faa0e6b7
-58	3611	7846137450679544	D:/Adv DS Visualizer/AdvDS/build/Desktop_Qt_6_8_1_MinGW_64_bit-Debug/AdvDS_autogen/mocs_compilation.cpp	524694e9faa0e6b7
-4395	11193	7846137465241567	CMakeFiles/AdvDS.dir/mainwindow.cpp.obj	de538e97eed9aec
-4163	12643	7846137462916363	CMakeFiles/AdvDS.dir/main.cpp.obj	664bb5f45a9cdd6a
-3612	12669	7846137457401251	CMakeFiles/AdvDS.dir/AdvDS_autogen/mocs_compilation.cpp.obj	b7760bcd65d5b952
-4679	13480	7846137468080771	CMakeFiles/AdvDS.dir/redblacktree.cpp.obj	74f07fcd147af8ec
-13480	17289	7846137556087678	AdvDS.exe	57b6b73cd5b4e1f1
+2921	15905	7846314069286733	CMakeFiles/AdvDS.dir/redblacktree.cpp.obj	74f07fcd147af8ec
+686	10830	7846369129778419	CMakeFiles/AdvDS.dir/graphvisualization.cpp.obj	27846c865ab3acd0
+36	711	7846371032752149	AdvDS_autogen/timestamp	524694e9faa0e6b7
+36	711	7846371032752149	AdvDS_autogen/mocs_compilation.cpp	524694e9faa0e6b7
+36	711	7846371032752149	D:/Adv DS Visualizer/AdvDS/build/Desktop_Qt_6_8_1_MinGW_64_bit-Debug/AdvDS_autogen/timestamp	524694e9faa0e6b7
+36	711	7846371032752149	D:/Adv DS Visualizer/AdvDS/build/Desktop_Qt_6_8_1_MinGW_64_bit-Debug/AdvDS_autogen/mocs_compilation.cpp	524694e9faa0e6b7
+712	6910	7846371039518897	CMakeFiles/AdvDS.dir/mainwindow.cpp.obj	de538e97eed9aec
+774	11440	7846371040122780	CMakeFiles/AdvDS.dir/graphvisualization.cpp.obj	27846c865ab3acd0
+11440	16361	7846371146802175	AdvDS.exe	43d51521d34d14f0
+35	709	7846372808149663	AdvDS_autogen/timestamp	524694e9faa0e6b7
+35	709	7846372808149663	AdvDS_autogen/mocs_compilation.cpp	524694e9faa0e6b7
+35	709	7846372808149663	D:/Adv DS Visualizer/AdvDS/build/Desktop_Qt_6_8_1_MinGW_64_bit-Debug/AdvDS_autogen/timestamp	524694e9faa0e6b7
+35	709	7846372808149663	D:/Adv DS Visualizer/AdvDS/build/Desktop_Qt_6_8_1_MinGW_64_bit-Debug/AdvDS_autogen/mocs_compilation.cpp	524694e9faa0e6b7
+710	6755	7846372814895665	CMakeFiles/AdvDS.dir/mainwindow.cpp.obj	de538e97eed9aec
+761	11277	7846372815432356	CMakeFiles/AdvDS.dir/graphvisualization.cpp.obj	27846c865ab3acd0
+11277	16917	7846372920576248	AdvDS.exe	43d51521d34d14f0
