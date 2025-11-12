@@ -165,6 +165,7 @@ D:/Adv\ DS\ Visualizer/AdvDS/build/Desktop_Qt_6_8_1_MinGW_64_bit-Debug/AdvDS_aut
   C:/Qt/6.8.1/mingw_64/include/QtGui/qvalidator.h \
   C:/Qt/6.8.1/mingw_64/include/QtGui/qwindowdefs.h \
   C:/Qt/6.8.1/mingw_64/include/QtGui/qwindowdefs_win.h \
+  C:/Qt/6.8.1/mingw_64/include/QtWidgets/QComboBox \
   C:/Qt/6.8.1/mingw_64/include/QtWidgets/QHBoxLayout \
   C:/Qt/6.8.1/mingw_64/include/QtWidgets/QLabel \
   C:/Qt/6.8.1/mingw_64/include/QtWidgets/QLineEdit \
@@ -182,6 +183,7 @@ D:/Adv\ DS\ Visualizer/AdvDS/build/Desktop_Qt_6_8_1_MinGW_64_bit-Debug/AdvDS_aut
   C:/Qt/6.8.1/mingw_64/include/QtWidgets/qabstractslider.h \
   C:/Qt/6.8.1/mingw_64/include/QtWidgets/qabstractspinbox.h \
   C:/Qt/6.8.1/mingw_64/include/QtWidgets/qboxlayout.h \
+  C:/Qt/6.8.1/mingw_64/include/QtWidgets/qcombobox.h \
   C:/Qt/6.8.1/mingw_64/include/QtWidgets/qframe.h \
   C:/Qt/6.8.1/mingw_64/include/QtWidgets/qgridlayout.h \
   C:/Qt/6.8.1/mingw_64/include/QtWidgets/qlabel.h \

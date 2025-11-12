@@ -205,6 +205,7 @@ AdvDS_autogen/timestamp: \
 	C:/Qt/6.8.1/mingw_64/include/QtWidgets/QMainWindow \
 	C:/Qt/6.8.1/mingw_64/include/QtWidgets/QPushButton \
 	C:/Qt/6.8.1/mingw_64/include/QtWidgets/QScrollArea \
+	C:/Qt/6.8.1/mingw_64/include/QtWidgets/QSlider \
 	C:/Qt/6.8.1/mingw_64/include/QtWidgets/QSplitter \
 	C:/Qt/6.8.1/mingw_64/include/QtWidgets/QStackedWidget \
 	C:/Qt/6.8.1/mingw_64/include/QtWidgets/QTabWidget \

@@ -13,6 +13,12 @@
 #include <QTimer>
 #include <QVector>
 #include <QGraphicsOpacityEffect>
+#include <QComboBox>
+#include <QTextEdit>
+#include <QScrollArea>
+#include <QSlider>
+
+class TreeCanvas;
 
 // Tree Node structure
 struct TreeNodeDel {
@@ -33,6 +39,8 @@ class TreeDeletion : public QWidget
 {
     Q_OBJECT
 
+    friend class TreeCanvas;
+
 public:
     explicit TreeDeletion(QWidget *parent = nullptr);
     ~TreeDeletion();
@@ -48,6 +56,8 @@ private slots:
     void onDeleteClicked();
     void onInsertClicked();
     void onClearClicked();
+    void onSearchClicked();
+    void onZoomChanged(int value);
 
 private:
     void setupUI();
@@ -65,17 +75,33 @@ private:
     void animateSearch(int value, int step);
     TreeNodeDel* findNode(TreeNodeDel* node, int value);
     int countChildren(TreeNodeDel* node);
+    int getTreeHeight(TreeNodeDel* node);
+    int countNodes(TreeNodeDel* node);
+    void searchNode(int value);
+    QVector<int> traverseDFS(TreeNodeDel* node);
+    QVector<int> traverseBFS(TreeNodeDel* node);
+    void renderTree(QPainter &painter, const QRect &area);
+    void updateCanvasMetrics();
+    double zoomFactor() const { return m_zoomFactor; }
 
     // UI Components
     QPushButton *backButton;
     QPushButton *deleteButton;
     QPushButton *insertButton;
     QPushButton *clearButton;
+    QPushButton *searchButton;
     QLineEdit *deleteInputField;
     QLineEdit *insertInputField;
+    QLineEdit *searchInputField;
     QLabel *titleLabel;
     QLabel *instructionLabel;
     QLabel *statusLabel;
+    QComboBox *traversalCombo;
+    QTextEdit *traversalResultDisplay;
+    QScrollArea *canvasScrollArea;
+    TreeCanvas *canvasView;
+    QSlider *zoomSlider;
+    QLabel *zoomValueLabel;
 
     // Tree data
     TreeNodeDel *root;
@@ -90,6 +116,11 @@ private:
     const int NODE_RADIUS = 25;
     const int LEVEL_HEIGHT = 80;
     const int CANVAS_TOP_MARGIN = 60;
+
+    // Canvas metrics
+    double m_zoomFactor;
+    int m_baseCanvasWidth;
+    int m_baseCanvasHeight;
 };
 
 #endif // TREEDELETION_H

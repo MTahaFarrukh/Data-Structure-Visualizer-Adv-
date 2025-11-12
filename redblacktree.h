@@ -14,6 +14,7 @@
 #include <QListWidget>
 #include <QStackedWidget>
 #include <QScrollArea>
+#include <QComboBox>
 
 enum Color { RED, BLACK };
 
@@ -73,6 +74,8 @@ private:
     void insertNode(int value);
     void deleteNode(int value);
     void searchNode(int value);
+    QVector<int> traverseDFS(RBNode* node);
+    QVector<int> traverseBFS(RBNode* node);
     RBNode* BSTInsert(RBNode* root, RBNode* node);
     void fixInsert(RBNode* node);
     void rotateLeft(RBNode* node);
@@ -117,6 +120,8 @@ private:
     QLabel *titleLabel;
     QLabel *statusLabel;
     QListWidget *historyList;
+    QComboBox *traversalCombo;
+    QTextEdit *traversalResultDisplay;
 
     // Algorithm View Components
     QPushButton *algorithmBackButton;

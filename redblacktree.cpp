@@ -128,10 +128,28 @@ void RedBlackTree::setupUI()
         QPushButton:hover { background-color: #218838; }
     )");
 
+    // Traversal selection combo
+    traversalCombo = new QComboBox(treeViewWidget);
+    traversalCombo->addItem("DFS");
+    traversalCombo->addItem("BFS");
+    traversalCombo->setFixedSize(80, 40);
+    traversalCombo->setStyleSheet(R"(
+        QComboBox {
+            background-color: white;
+            border: 2px solid #d0c5e8;
+            border-radius: 20px;
+            padding: 8px 16px;
+            color: #2d1b69;
+            font-size: 12px;
+        }
+        QComboBox:focus { border-color: #7b4fff; }
+    )");
+
     controlLayout->addStretch();
     controlLayout->addWidget(inputField);
     controlLayout->addWidget(insertButton);
     controlLayout->addWidget(deleteButton);
+    controlLayout->addWidget(traversalCombo);
     controlLayout->addWidget(searchButton);
     controlLayout->addWidget(clearButton);
     controlLayout->addWidget(viewAlgorithmButton);
@@ -144,6 +162,28 @@ void RedBlackTree::setupUI()
     statusLabel->setStyleSheet("color: #7b4fff; font-size: 11px; padding: 5px;");
     statusLabel->setAlignment(Qt::AlignCenter);
     treeLayout->addWidget(statusLabel);
+
+    // Traversal result display
+    QLabel *resultLabel = new QLabel("Traversal Result (Array):", treeViewWidget);
+    resultLabel->setStyleSheet("color: #2d1b69; font-weight: bold; font-size: 13px;");
+    treeLayout->addWidget(resultLabel);
+
+    traversalResultDisplay = new QTextEdit(treeViewWidget);
+    traversalResultDisplay->setReadOnly(true);
+    traversalResultDisplay->setMaximumHeight(30);
+    traversalResultDisplay->setStyleSheet(R"(
+        QTextEdit {
+            background-color: white;
+            border: 2px solid #d0c5e8;
+            border-radius: 8px;
+            padding: 8px;
+            color: #2d1b69;
+            font-size: 13px;
+            font-family: 'Courier New', monospace;
+        }
+    )");
+    traversalResultDisplay->setPlaceholderText("Traversal result will appear here...");
+    treeLayout->addWidget(traversalResultDisplay);
 
     // Split view - Tree and History
     QHBoxLayout *contentLayout = new QHBoxLayout();
@@ -518,6 +558,7 @@ void RedBlackTree::onClearClicked()
     root = NIL;
     history.clear();
     historyList->clear();
+    traversalResultDisplay->clear();
     statusLabel->setText("Tree cleared!");
     addHistory("CLEAR", 0, "Entire tree cleared");
     update();
@@ -979,15 +1020,41 @@ void RedBlackTree::fixDelete(RBNode* node)
 void RedBlackTree::searchNode(int value)
 {
     resetHighlights(root);
-    RBNode *node = findNode(root, value);
-
-    if (node != NIL) {
-        node->isHighlighted = true;
-        statusLabel->setText(QString("Found %1 in tree!").arg(value));
-        addHistory("SEARCH", value, QString("Node %1 found at position").arg(value));
+    
+    // Get selected traversal method
+    QString traversalMethod = traversalCombo->currentText();
+    QVector<int> traversalResult;
+    
+    if (traversalMethod == "DFS") {
+        traversalResult = traverseDFS(root);
     } else {
-        statusLabel->setText(QString("Value %1 not found!").arg(value));
-        addHistory("SEARCH", value, QString("Value %1 not found in tree").arg(value));
+        traversalResult = traverseBFS(root);
+    }
+    
+    // Display traversal result as array
+    QString arrayStr = "[";
+    for (int i = 0; i < traversalResult.size(); ++i) {
+        arrayStr += QString::number(traversalResult[i]);
+        if (i < traversalResult.size() - 1) {
+            arrayStr += ", ";
+        }
+    }
+    arrayStr += "]";
+    traversalResultDisplay->setPlainText(arrayStr);
+    
+    // Check if value is found
+    bool found = traversalResult.contains(value);
+    
+    if (found) {
+        RBNode *node = findNode(root, value);
+        if (node != NIL) {
+            node->isHighlighted = true;
+        }
+        statusLabel->setText(QString("Found %1 using %2! Traversal: %3").arg(value).arg(traversalMethod).arg(arrayStr));
+        addHistory("SEARCH", value, QString("Node %1 found using %2 traversal").arg(value).arg(traversalMethod));
+    } else {
+        statusLabel->setText(QString("Value %1 not found! %2 traversal: %3").arg(value).arg(traversalMethod).arg(arrayStr));
+        addHistory("SEARCH", value, QString("Value %1 not found using %2 traversal").arg(value).arg(traversalMethod));
     }
     update();
 }
@@ -1010,6 +1077,50 @@ RBNode* RedBlackTree::findNode(RBNode* node, int value)
         return findNode(node->left, value);
     }
     return findNode(node->right, value);
+}
+
+QVector<int> RedBlackTree::traverseDFS(RBNode* node)
+{
+    QVector<int> result;
+    if (node == NIL) {
+        return result;
+    }
+    
+    // DFS: Pre-order traversal (Root, Left, Right)
+    result.append(node->value);
+    QVector<int> leftResult = traverseDFS(node->left);
+    QVector<int> rightResult = traverseDFS(node->right);
+    result += leftResult;
+    result += rightResult;
+    
+    return result;
+}
+
+QVector<int> RedBlackTree::traverseBFS(RBNode* node)
+{
+    QVector<int> result;
+    if (node == NIL) {
+        return result;
+    }
+    
+    // BFS: Level-order traversal using queue simulation
+    QVector<RBNode*> queue;
+    queue.append(node);
+    
+    while (!queue.isEmpty()) {
+        RBNode* current = queue.takeFirst();
+        if (current != NIL) {
+            result.append(current->value);
+            if (current->left != NIL) {
+                queue.append(current->left);
+            }
+            if (current->right != NIL) {
+                queue.append(current->right);
+            }
+        }
+    }
+    
+    return result;
 }
 
 

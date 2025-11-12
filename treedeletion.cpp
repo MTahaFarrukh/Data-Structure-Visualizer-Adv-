@@ -6,6 +6,53 @@
 #include <QMessageBox>
 #include <QDebug>
 #include <cmath>
+#include <algorithm>
+#include <QFrame>
+#include <QSizePolicy>
+
+class TreeCanvas : public QWidget
+{
+public:
+    explicit TreeCanvas(TreeDeletion *owner)
+        : QWidget(owner)
+        , m_owner(owner)
+    {
+        setAttribute(Qt::WA_OpaquePaintEvent);
+    }
+
+protected:
+    void paintEvent(QPaintEvent *event) override
+    {
+        Q_UNUSED(event);
+        QPainter painter(this);
+        painter.setRenderHint(QPainter::Antialiasing);
+
+        QLinearGradient gradient(0, 0, width(), height());
+        gradient.setColorAt(0.0, QColor(248, 245, 255));
+        gradient.setColorAt(1.0, QColor(235, 230, 255));
+        painter.fillRect(rect(), gradient);
+
+        QRect area = rect().adjusted(25, 25, -25, -25);
+        if (area.width() <= 0 || area.height() <= 0) return;
+
+        painter.save();
+        QPointF center = area.center();
+        double factor = m_owner->zoomFactor();
+        painter.translate(center);
+        painter.scale(factor, factor);
+        painter.translate(-center);
+        m_owner->renderTree(painter, area);
+        painter.restore();
+    }
+
+    QSize sizeHint() const override
+    {
+        return QSize(900, 520);
+    }
+
+private:
+    TreeDeletion *m_owner;
+};
 
 TreeDeletion::TreeDeletion(QWidget *parent)
     : QWidget(parent)
@@ -13,12 +60,19 @@ TreeDeletion::TreeDeletion(QWidget *parent)
     , currentSearchStep(0)
     , isAnimating(false)
 {
+    canvasScrollArea = nullptr;
+    canvasView = nullptr;
+    zoomSlider = nullptr;
+    zoomValueLabel = nullptr;
+    m_zoomFactor = 1.0;
+    m_baseCanvasWidth = 900;
+    m_baseCanvasHeight = 520;
     setupUI();
     setMinimumSize(900, 750);
 
     animationTimer = new QTimer(this);
     connect(animationTimer, &QTimer::timeout, this, [this]() {
-        update();
+        if (canvasView) canvasView->update();
     });
 }
 
@@ -78,20 +132,28 @@ void TreeDeletion::setupUI()
 
     mainLayout->addLayout(topSection);
 
-    // Control panel - Insert
-    QHBoxLayout *insertLayout = new QHBoxLayout();
-    insertLayout->setSpacing(15);
-    insertLayout->addStretch();
+    QFont inputFont("Segoe UI", 12);
+    QFont btnFont("Segoe UI", 12, QFont::Bold);
 
-    QLabel *insertLabel = new QLabel("Insert:", this);
-    insertLabel->setStyleSheet("color: #2d1b69; font-size: 13px; font-weight: bold;");
-    insertLayout->addWidget(insertLabel);
+    auto createLabel = [this](const QString &text) -> QLabel* {
+        QLabel *label = new QLabel(text, this);
+        label->setStyleSheet("color: #2d1b69; font-size: 13px; font-weight: bold;");
+        label->setMinimumWidth(55);
+        label->setMaximumWidth(55);
+        label->setAlignment(Qt::AlignRight | Qt::AlignVCenter);
+        return label;
+    };
 
+    QHBoxLayout *controlsLayout = new QHBoxLayout();
+    controlsLayout->setSpacing(10);
+    controlsLayout->setContentsMargins(0, 0, 0, 0);
+    controlsLayout->addStretch();
+
+    // Insert controls
     insertInputField = new QLineEdit(this);
     insertInputField->setPlaceholderText("Value to insert");
-    insertInputField->setFixedSize(150, 40);
+    insertInputField->setFixedSize(135, 40);
     insertInputField->setAlignment(Qt::AlignCenter);
-    QFont inputFont("Segoe UI", 12);
     insertInputField->setFont(inputFont);
     insertInputField->setStyleSheet(R"(
         QLineEdit {
@@ -107,9 +169,8 @@ void TreeDeletion::setupUI()
     )");
 
     insertButton = new QPushButton("Insert", this);
-    insertButton->setFixedSize(100, 40);
+    insertButton->setFixedSize(90, 40);
     insertButton->setCursor(Qt::PointingHandCursor);
-    QFont btnFont("Segoe UI", 12, QFont::Bold);
     insertButton->setFont(btnFont);
     insertButton->setStyleSheet(R"(
         QPushButton {
@@ -128,24 +189,16 @@ void TreeDeletion::setupUI()
         }
     )");
 
-    insertLayout->addWidget(insertInputField);
-    insertLayout->addWidget(insertButton);
-    insertLayout->addStretch();
+    controlsLayout->addWidget(createLabel("Insert:"));
+    controlsLayout->addWidget(insertInputField);
+    controlsLayout->addWidget(insertButton);
 
-    mainLayout->addLayout(insertLayout);
+    controlsLayout->addSpacing(25);
 
-    // Control panel - Delete
-    QHBoxLayout *deleteLayout = new QHBoxLayout();
-    deleteLayout->setSpacing(15);
-    deleteLayout->addStretch();
-
-    QLabel *deleteLabel = new QLabel("Delete:", this);
-    deleteLabel->setStyleSheet("color: #2d1b69; font-size: 13px; font-weight: bold;");
-    deleteLayout->addWidget(deleteLabel);
-
+    // Delete controls
     deleteInputField = new QLineEdit(this);
     deleteInputField->setPlaceholderText("Value to delete");
-    deleteInputField->setFixedSize(150, 40);
+    deleteInputField->setFixedSize(135, 40);
     deleteInputField->setAlignment(Qt::AlignCenter);
     deleteInputField->setFont(inputFont);
     deleteInputField->setStyleSheet(R"(
@@ -162,7 +215,7 @@ void TreeDeletion::setupUI()
     )");
 
     deleteButton = new QPushButton("Delete", this);
-    deleteButton->setFixedSize(100, 40);
+    deleteButton->setFixedSize(90, 40);
     deleteButton->setCursor(Qt::PointingHandCursor);
     deleteButton->setFont(btnFont);
     deleteButton->setStyleSheet(R"(
@@ -183,7 +236,7 @@ void TreeDeletion::setupUI()
     )");
 
     clearButton = new QPushButton("Clear Tree", this);
-    clearButton->setFixedSize(100, 40);
+    clearButton->setFixedSize(105, 40);
     clearButton->setCursor(Qt::PointingHandCursor);
     clearButton->setFont(btnFont);
     clearButton->setStyleSheet(R"(
@@ -198,12 +251,62 @@ void TreeDeletion::setupUI()
         }
     )");
 
-    deleteLayout->addWidget(deleteInputField);
-    deleteLayout->addWidget(deleteButton);
-    deleteLayout->addWidget(clearButton);
-    deleteLayout->addStretch();
+    controlsLayout->addWidget(createLabel("Delete:"));
+    controlsLayout->addWidget(deleteInputField);
+    controlsLayout->addWidget(deleteButton);
+    controlsLayout->addWidget(clearButton);
 
-    mainLayout->addLayout(deleteLayout);
+    controlsLayout->addSpacing(25);
+
+    // Search controls
+    searchInputField = new QLineEdit(this);
+    searchInputField->setPlaceholderText("Value to search");
+    searchInputField->setFixedSize(135, 40);
+    searchInputField->setAlignment(Qt::AlignCenter);
+    searchInputField->setFont(inputFont);
+    searchInputField->setStyleSheet(insertInputField->styleSheet());
+
+    traversalCombo = new QComboBox(this);
+    traversalCombo->addItem("DFS");
+    traversalCombo->addItem("BFS");
+    traversalCombo->setFixedSize(75, 40);
+    traversalCombo->setStyleSheet(R"(
+        QComboBox {
+            background-color: white;
+            border: 2px solid #d0c5e8;
+            border-radius: 20px;
+            padding: 8px 16px;
+            color: #2d1b69;
+            font-size: 12px;
+        }
+        QComboBox:focus { border-color: #7b4fff; }
+    )");
+
+    searchButton = new QPushButton("Search", this);
+    searchButton->setFixedSize(90, 40);
+    searchButton->setCursor(Qt::PointingHandCursor);
+    searchButton->setFont(btnFont);
+    searchButton->setStyleSheet(insertButton->styleSheet());
+
+    controlsLayout->addWidget(createLabel("Search:"));
+    controlsLayout->addWidget(searchInputField);
+    controlsLayout->addWidget(traversalCombo);
+    controlsLayout->addWidget(searchButton);
+
+    controlsLayout->addStretch();
+
+    // Wrap controls in a widget with max width to prevent overcrowding
+    QWidget *controlsWidget = new QWidget(this);
+    controlsWidget->setLayout(controlsLayout);
+    controlsWidget->setMaximumWidth(1400);
+    
+    QHBoxLayout *controlsWrapper = new QHBoxLayout();
+    controlsWrapper->setContentsMargins(0, 0, 0, 0);
+    controlsWrapper->addStretch();
+    controlsWrapper->addWidget(controlsWidget);
+    controlsWrapper->addStretch();
+    
+    mainLayout->addLayout(controlsWrapper);
 
     // Status label
     statusLabel = new QLabel("Tree is empty. Start by inserting values!", this);
@@ -213,17 +316,77 @@ void TreeDeletion::setupUI()
     statusLabel->setAlignment(Qt::AlignCenter);
     mainLayout->addWidget(statusLabel);
 
-    mainLayout->addStretch();
+    // Traversal result display
+    QLabel *resultLabel = new QLabel("Traversal Result (Array):", this);
+    resultLabel->setStyleSheet("color: #2d1b69; font-weight: bold; font-size: 13px;");
+    mainLayout->addWidget(resultLabel);
+
+    traversalResultDisplay = new QTextEdit(this);
+    traversalResultDisplay->setReadOnly(true);
+    traversalResultDisplay->setMaximumHeight(35);
+    traversalResultDisplay->setStyleSheet(R"(
+        QTextEdit {
+            background-color: white;
+            border: 2px solid #d0c5e8;
+            border-radius: 8px;
+            padding: 8px;
+            color: #2d1b69;
+            font-size: 13px;
+            font-family: 'Courier New', monospace;
+        }
+    )");
+    traversalResultDisplay->setPlaceholderText("Traversal result will appear here...");
+    mainLayout->addWidget(traversalResultDisplay);
+
+    QHBoxLayout *zoomLayout = new QHBoxLayout();
+    zoomLayout->setSpacing(12);
+    zoomLayout->addStretch();
+
+    QLabel *zoomLabel = new QLabel("Zoom:", this);
+    zoomLabel->setStyleSheet("color: #2d1b69; font-size: 12px; font-weight: bold;");
+    zoomLayout->addWidget(zoomLabel);
+
+    zoomSlider = new QSlider(Qt::Horizontal, this);
+    zoomSlider->setRange(50, 200);
+    zoomSlider->setValue(100);
+    zoomSlider->setTickInterval(10);
+    zoomSlider->setSingleStep(5);
+    zoomSlider->setFixedWidth(200);
+    zoomLayout->addWidget(zoomSlider);
+
+    zoomValueLabel = new QLabel("100%", this);
+    zoomValueLabel->setStyleSheet("color: #2d1b69; font-size: 12px;");
+    zoomLayout->addWidget(zoomValueLabel);
+    zoomLayout->addStretch();
+
+    mainLayout->addLayout(zoomLayout);
+
+    canvasView = new TreeCanvas(this);
+    canvasView->setMinimumSize(900, 520);
+    canvasView->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Expanding);
+
+    canvasScrollArea = new QScrollArea(this);
+    canvasScrollArea->setWidget(canvasView);
+    canvasScrollArea->setWidgetResizable(true);
+    canvasScrollArea->setFrameShape(QFrame::NoFrame);
+    canvasScrollArea->setAlignment(Qt::AlignCenter);
+    canvasScrollArea->setHorizontalScrollBarPolicy(Qt::ScrollBarAsNeeded);
+    canvasScrollArea->setVerticalScrollBarPolicy(Qt::ScrollBarAsNeeded);
+
+    mainLayout->addWidget(canvasScrollArea, 1);
 
     setLayout(mainLayout);
+    updateCanvasMetrics();
 
     // Connect signals
     connect(backButton, &QPushButton::clicked, this, &TreeDeletion::onBackClicked);
     connect(insertButton, &QPushButton::clicked, this, &TreeDeletion::onInsertClicked);
     connect(deleteButton, &QPushButton::clicked, this, &TreeDeletion::onDeleteClicked);
+    connect(searchButton, &QPushButton::clicked, this, &TreeDeletion::onSearchClicked);
     connect(clearButton, &QPushButton::clicked, this, &TreeDeletion::onClearClicked);
     connect(insertInputField, &QLineEdit::returnPressed, this, &TreeDeletion::onInsertClicked);
     connect(deleteInputField, &QLineEdit::returnPressed, this, &TreeDeletion::onDeleteClicked);
+    connect(zoomSlider, &QSlider::valueChanged, this, &TreeDeletion::onZoomChanged);
 }
 
 void TreeDeletion::onBackClicked()
@@ -256,7 +419,7 @@ void TreeDeletion::onInsertClicked()
     insertNode(value);
     insertInputField->clear();
     insertInputField->setFocus();
-    update();
+    if (canvasView) canvasView->update();
 }
 
 void TreeDeletion::onDeleteClicked()
@@ -300,8 +463,10 @@ void TreeDeletion::onClearClicked()
 
     clearTree(root);
     root = nullptr;
+    traversalResultDisplay->clear();
     statusLabel->setText("Tree cleared! Start by inserting values.");
-    update();
+    updateCanvasMetrics();
+    if (canvasView) canvasView->update();
 }
 
 void TreeDeletion::insertNode(int value)
@@ -311,6 +476,8 @@ void TreeDeletion::insertNode(int value)
     if (!root) {
         root = newNode;
         statusLabel->setText(QString("Inserted %1 as root node").arg(value));
+        updateCanvasMetrics();
+        if (canvasView) canvasView->update();
         return;
     }
 
@@ -326,6 +493,8 @@ void TreeDeletion::insertNode(int value)
         } else {
             delete newNode;
             statusLabel->setText(QString("Value %1 already exists!").arg(value));
+            updateCanvasMetrics();
+            if (canvasView) canvasView->update();
             return;
         }
     }
@@ -337,6 +506,9 @@ void TreeDeletion::insertNode(int value)
         parent->right = newNode;
         statusLabel->setText(QString("Inserted %1 as right child of %2").arg(value).arg(parent->value));
     }
+
+    updateCanvasMetrics();
+    if (canvasView) canvasView->update();
 }
 
 void TreeDeletion::animateDeletion(int value)
@@ -392,7 +564,7 @@ void TreeDeletion::animateSearch(int value, int step)
                 statusLabel->setText(QString("Deleting node %1 (Case 3: Two children) - Replacing with %2").arg(value).arg(successor->value));
             }
         }
-        update();
+        if (canvasView) canvasView->update();
 
         QTimer::singleShot(1500, this, [this, value]() {
             deleteNode(value);
@@ -401,7 +573,7 @@ void TreeDeletion::animateSearch(int value, int step)
             insertButton->setEnabled(true);
             deleteButton->setEnabled(true);
             clearButton->setEnabled(true);
-            update();
+            if (canvasView) canvasView->update();
         });
         return;
     }
@@ -415,7 +587,7 @@ void TreeDeletion::animateSearch(int value, int step)
         statusLabel->setText(QString("Searching for %1 - Checking node %2").arg(value).arg(searchPath[step]->value));
     }
 
-    update();
+    if (canvasView) canvasView->update();
 
     QTimer::singleShot(600, this, [this, value, step]() {
         animateSearch(value, step + 1);
@@ -432,6 +604,9 @@ void TreeDeletion::deleteNode(int value)
     } else {
         statusLabel->setText(QString("Value %1 not found").arg(value));
     }
+
+    updateCanvasMetrics();
+    if (canvasView) canvasView->update();
 }
 
 TreeNodeDel* TreeDeletion::deleteNodeHelper(TreeNodeDel* node, int value, bool &found)
@@ -499,14 +674,27 @@ int TreeDeletion::countChildren(TreeNodeDel* node)
     return count;
 }
 
+int TreeDeletion::getTreeHeight(TreeNodeDel* node)
+{
+    if (!node) return 0;
+    return 1 + std::max(getTreeHeight(node->left), getTreeHeight(node->right));
+}
+
+int TreeDeletion::countNodes(TreeNodeDel* node)
+{
+    if (!node) return 0;
+    return 1 + countNodes(node->left) + countNodes(node->right);
+}
+
 void TreeDeletion::calculateNodePositions(TreeNodeDel *node, int x, int y, int horizontalSpacing)
 {
     if (!node) return;
 
+    horizontalSpacing = std::max(horizontalSpacing, 80);
     node->x = x;
     node->y = y;
 
-    int nextSpacing = horizontalSpacing / 2;
+    int nextSpacing = std::max(horizontalSpacing / 2, 60);
 
     if (node->left) {
         calculateNodePositions(node->left, x - horizontalSpacing, y + LEVEL_HEIGHT, nextSpacing);
@@ -536,35 +724,15 @@ void TreeDeletion::clearTree(TreeNodeDel *node)
 
 void TreeDeletion::paintEvent(QPaintEvent *event)
 {
-    Q_UNUSED(event);
-
     QPainter painter(this);
     painter.setRenderHint(QPainter::Antialiasing);
 
-    // Background gradient
     QLinearGradient gradient(0, 0, width(), height());
     gradient.setColorAt(0.0, QColor(250, 247, 255));
     gradient.setColorAt(1.0, QColor(237, 228, 255));
     painter.fillRect(rect(), gradient);
 
-    // Draw white canvas area for tree
-    int canvasY = 320;
-    int canvasHeight = height() - canvasY - 30;
-    QRect canvasRect(30, canvasY, width() - 60, canvasHeight);
-
-    painter.setPen(Qt::NoPen);
-    painter.setBrush(Qt::white);
-    painter.drawRoundedRect(canvasRect, 16, 16);
-
-    // Draw tree if exists
-    if (root) {
-        int canvasWidth = canvasRect.width();
-        int canvasCenterX = canvasRect.x() + canvasWidth / 2;
-        int treeStartY = canvasRect.y() + 50;
-
-        calculateNodePositions(root, canvasCenterX, treeStartY, canvasWidth / 4);
-        drawTree(painter, root);
-    }
+    QWidget::paintEvent(event);
 }
 
 void TreeDeletion::drawTree(QPainter &painter, TreeNodeDel *node)
@@ -619,4 +787,177 @@ void TreeDeletion::drawEdge(QPainter &painter, int x1, int y1, int x2, int y2)
 {
     painter.setPen(QPen(QColor(123, 79, 255), 2));
     painter.drawLine(x1, y1 + NODE_RADIUS, x2, y2 - NODE_RADIUS);
+}
+
+void TreeDeletion::onSearchClicked()
+{
+    if (!root) {
+        QMessageBox::information(this, "Empty Tree", "Tree is empty.");
+        return;
+    }
+
+    QString text = searchInputField->text().trimmed();
+    if (text.isEmpty()) {
+        QMessageBox::warning(this, "Invalid Input", "Please enter a value to search.");
+        return;
+    }
+
+    bool ok;
+    int value = text.toInt(&ok);
+
+    if (!ok) {
+        QMessageBox::warning(this, "Invalid Input", "Please enter a valid integer.");
+        return;
+    }
+
+    searchNode(value);
+    searchInputField->clear();
+}
+
+void TreeDeletion::searchNode(int value)
+{
+    resetHighlights(root);
+    
+    // Get selected traversal method
+    QString traversalMethod = traversalCombo->currentText();
+    QVector<int> traversalResult;
+    
+    if (traversalMethod == "DFS") {
+        traversalResult = traverseDFS(root);
+    } else {
+        traversalResult = traverseBFS(root);
+    }
+    
+    // Display traversal result as array
+    QString arrayStr = "[";
+    for (int i = 0; i < traversalResult.size(); ++i) {
+        arrayStr += QString::number(traversalResult[i]);
+        if (i < traversalResult.size() - 1) {
+            arrayStr += ", ";
+        }
+    }
+    arrayStr += "]";
+    traversalResultDisplay->setPlainText(arrayStr);
+    
+    // Check if value is found
+    bool found = traversalResult.contains(value);
+    
+    if (found) {
+        TreeNodeDel *node = findNode(root, value);
+        if (node) {
+            node->isHighlighted = true;
+        }
+        statusLabel->setText(QString("Found %1 using %2! Traversal: %3").arg(value).arg(traversalMethod).arg(arrayStr));
+    } else {
+        statusLabel->setText(QString("Value %1 not found! %2 traversal: %3").arg(value).arg(traversalMethod).arg(arrayStr));
+    }
+    if (canvasView) canvasView->update();
+}
+
+void TreeDeletion::onZoomChanged(int value)
+{
+    m_zoomFactor = value / 100.0;
+    if (zoomValueLabel) {
+        zoomValueLabel->setText(QString::number(value) + "%");
+    }
+    updateCanvasMetrics();
+    if (canvasView) canvasView->update();
+}
+
+QVector<int> TreeDeletion::traverseDFS(TreeNodeDel* node)
+{
+    QVector<int> result;
+    if (!node) {
+        return result;
+    }
+    
+    // DFS: Pre-order traversal (Root, Left, Right)
+    result.append(node->value);
+    QVector<int> leftResult = traverseDFS(node->left);
+    QVector<int> rightResult = traverseDFS(node->right);
+    result += leftResult;
+    result += rightResult;
+    
+    return result;
+}
+
+QVector<int> TreeDeletion::traverseBFS(TreeNodeDel* node)
+{
+    QVector<int> result;
+    if (!node) {
+        return result;
+    }
+    
+    // BFS: Level-order traversal using queue simulation
+    QVector<TreeNodeDel*> queue;
+    queue.append(node);
+    
+    while (!queue.isEmpty()) {
+        TreeNodeDel* current = queue.takeFirst();
+        if (current) {
+            result.append(current->value);
+            if (current->left) {
+                queue.append(current->left);
+            }
+            if (current->right) {
+                queue.append(current->right);
+            }
+        }
+    }
+    
+    return result;
+}
+
+void TreeDeletion::renderTree(QPainter &painter, const QRect &area)
+{
+    painter.setPen(Qt::NoPen);
+    painter.setBrush(Qt::white);
+    painter.drawRoundedRect(area, 16, 16);
+
+    if (!root) {
+        painter.setPen(QColor("#7b4fff"));
+        QFont font("Segoe UI", 12);
+        painter.setFont(font);
+        painter.drawText(area, Qt::AlignCenter, "Tree is empty. Start by inserting values!");
+        return;
+    }
+
+    int canvasWidth = area.width();
+    int spacing = std::max(canvasWidth / 4, 120);
+    int canvasCenterX = area.x() + canvasWidth / 2;
+    int treeStartY = area.y() + 60;
+
+    calculateNodePositions(root, canvasCenterX, treeStartY, spacing);
+    drawTree(painter, root);
+}
+
+void TreeDeletion::updateCanvasMetrics()
+{
+    if (!canvasView) return;
+
+    int height = getTreeHeight(root);
+    int levels = std::max(height, 1);
+    int nodeEstimate = countNodes(root);
+
+    int widthFactor = 1 << std::min(levels - 1, 8);
+    int widthEstimate = 700 + widthFactor * 140;
+    widthEstimate = std::max(widthEstimate, 600 + nodeEstimate * 100);
+
+    int minWidth = 950;
+    int minHeight = 520;
+    int contentHeight = 320 + levels * LEVEL_HEIGHT;
+
+    m_baseCanvasWidth = std::max(widthEstimate, minWidth);
+    m_baseCanvasHeight = std::max(contentHeight, minHeight);
+
+    int scaledWidth = static_cast<int>(m_baseCanvasWidth * m_zoomFactor);
+    int scaledHeight = static_cast<int>(m_baseCanvasHeight * m_zoomFactor);
+
+    canvasView->setMinimumSize(scaledWidth, scaledHeight);
+    canvasView->resize(scaledWidth, scaledHeight);
+    canvasView->updateGeometry();
+
+    if (canvasScrollArea) {
+        canvasScrollArea->widget()->adjustSize();
+    }
 }

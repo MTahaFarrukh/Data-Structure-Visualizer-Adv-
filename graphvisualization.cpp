@@ -652,7 +652,7 @@ void GraphVisualization::layoutNodes()
 
     // Calculate canvas area dynamically based on current widget size
     // Canvas takes 70% width (history panel takes 30%)
-    int topMargin = 320;
+    int topMargin = 350;  // Consistent with paintEvent
     int bottomMargin = 30;
     int sideMargin = 30;
     int canvasWidth = (int)(width() * 0.65);
@@ -661,10 +661,36 @@ void GraphVisualization::layoutNodes()
     if (canvasRect.width() <= 0 || canvasRect.height() <= 0) return;
 
     QPointF center(canvasRect.center());
-    double radius = qMin(canvasRect.width(), canvasRect.height()) * 0.35;
-    if (radius < 50) radius = 50; // Minimum radius
-
     int n = nodes.size();
+    
+    // Calculate minimum radius needed to prevent overlapping
+    // Each node needs at least 2*NODE_RADIUS + padding space
+    double minNodeSpacing = (NODE_RADIUS * 2) + 25; // 25px padding between nodes
+    double circumference = n * minNodeSpacing;
+    double minRadius = circumference / (2 * M_PI);
+    
+    // Calculate maximum available radius (use 40% of smaller dimension)
+    double maxRadius = qMin(canvasRect.width(), canvasRect.height()) * 0.4;
+    
+    // Use the larger of: minimum needed radius or 80px, but don't exceed maxRadius
+    double radius = qMax(minRadius, 80.0);
+    if (radius > maxRadius) {
+        radius = maxRadius;
+    }
+    
+    // For very large graphs, use a more compact layout but still respect spacing
+    if (n > 20) {
+        radius = qMin(canvasRect.width(), canvasRect.height()) * 0.45;
+        // Recalculate minNodeSpacing to ensure nodes don't overlap
+        double actualCircumference = 2 * M_PI * radius;
+        double actualSpacing = actualCircumference / n;
+        if (actualSpacing < (NODE_RADIUS * 2) + 10) {
+            // If still too tight, increase radius
+            radius = ((NODE_RADIUS * 2) + 10) * n / (2 * M_PI);
+            radius = qMin(radius, qMin(canvasRect.width(), canvasRect.height()) * 0.48);
+        }
+    }
+
     for (int i = 0; i < n; ++i) {
         double angle = (2 * M_PI * i) / n;
         nodes[i].pos = QPointF(
